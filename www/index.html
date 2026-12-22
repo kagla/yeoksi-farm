@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>들녘상회</title>
+<meta name="description" content="주문받은 만큼만 거둬 화요일과 금요일에 보내는 농장, 들녘상회입니다.">
+<meta name="theme-color" content="#ffd44d">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// 3D를 그릴 수 있고 데이터 절약을 켜지 않은 기기에서만 3D를 쓴다. 나머지는 사진을 보여준다.
+try { if (document.createElement('canvas').getContext('webgl2') && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('d3'); } catch (e) {}
+</script>
+</head>
+<body>
+<!-- 소식 가운데 상태가 "맨 위"인 글의 제목이 여기 나옵니다. -->
+<a class="notice" id="notice" href="#news" hidden></a>
+<div class="top">
+<header><div class="w"><a class="logo" href="#top">들녘상회</a><nav aria-label="주요 메뉴"><a href="#menu">거두는 것</a><a href="#know">안내</a><a href="#news">소식</a><a href="#ask">주문</a></nav></div></header>
+<main id="top">
+
+<!-- 첫 화면: 채소 이름과 값은 엑셀 파일을 따라갑니다. -->
+<div class="stage">
+  <div class="view"><img src="farm.jpg" alt="밭이랑과 온실, 창고가 보이는 평상 위에 채소를 담은 나무 상자가 놓여 있다"><canvas id="cv" role="img" aria-label="3D 농장. 고른 채소가 밭과 온실, 창고에서 날아와 평상 위 상자에 담깁니다. 끌어서 돌려볼 수 있습니다"></canvas></div>
+  <div class="front"><h1><span>아침에 거둬</span> <span>점심에 보냅니다</span></h1><p>밭에서 부엌까지, 중간 상인 없이 보냅니다.</p></div>
+  <div id="pick" hidden>
+    <div class="card"><div class="row"><b id="l1">담을 채소</b><span id="count" aria-live="polite"></span><small id="tip"></small></div><div id="vegs" role="group" aria-labelledby="l1"></div></div>
+    <div class="card side">
+      <div class="g"><b id="l2">꾸러미</b><div id="four" role="group" aria-labelledby="l2"></div></div>
+      <div class="g"><b id="l3">곡식 더하기</b><div id="grain" role="group" aria-labelledby="l3"></div></div>
+      <div class="g"><b id="l4">보내는 날</b><div id="day" role="group" aria-labelledby="l4"></div></div>
+      <div class="pay"><div><b id="sum" aria-live="polite"></b><small>택배비 4,000원은 따로</small></div><button class="b" id="book" type="button">이대로 주문하기</button></div>
+    </div>
+  </div>
+</div>
+</main></div>
+
+<section class="info"><dl class="w"><div><dt>화요일에 보내는 꾸러미</dt><dd>일요일 저녁 6시까지 주문</dd></div><div><dt>금요일에 보내는 꾸러미</dt><dd>수요일 저녁 6시까지 주문</dd></div><div><dt>택배비</dt><dd>한 상자 4,000원</dd></div><div><dt>전화</dt><dd>000-000-0000</dd></div><div><dt>농장</dt><dd>예시군 들녘면 이랑길 7</dd></div></dl></section>
+
+<!-- 거두는 것: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. 없을 때만 여기 적힌 것이 나옵니다. -->
+<section class="menu" id="menu"><div class="w"><h2>지금 거두는 채소</h2><ul id="veg">
+  <li data-photo="1"><img src="menu-1.jpg" alt="" width="900" height="675" loading="lazy"><div><h3>배추</h3><em>밭</em><p>속이 노랗게 찬 것만 뽑아 겉잎을 두 장 남깁니다.</p></div></li>
+  <li data-photo="2"><img src="menu-2.jpg" alt="" width="900" height="675" loading="lazy"><div><h3>무</h3><em>밭</em><p>국이나 깍두기에 맞는 중간 크기입니다.</p></div></li>
+  <li data-photo="3"><img src="menu-3.jpg" alt="" width="900" height="675" loading="lazy"><div><h3>당근</h3><em>밭</em><p>잎을 짧게 남겨 보냅니다. 받으면 잎부터 잘라 주세요.</p></div></li>
+  <li data-photo="4"><img src="menu-4.jpg" alt="" width="900" height="675" loading="lazy"><div><h3>대파</h3><em>밭</em><p>한 단씩 묶고 흙은 털어 냅니다.</p></div></li>
+  <li data-photo="5"><img src="menu-5.jpg" alt="" width="900" height="675" loading="lazy"><div><h3>시금치</h3><em>밭</em><p>뿌리가 붉고 잎이 짧은 겨울 시금치입니다.</p></div></li>
+  <li data-photo="6"><img src="menu-6.jpg" alt="" width="900" height="675" loading="lazy"><div><h3>브로콜리</h3><em>밭</em><p>송이가 피기 전에 자릅니다.</p></div></li>
+  <li data-photo="7"><img src="menu-7.jpg" alt="" width="900" height="675" loading="lazy"><div><h3>방울토마토</h3><em>온실</em><p>빨갛게 익은 뒤에 땁니다.</p></div></li>
+  <li data-photo="8"><img src="menu-8.jpg" alt="" width="900" height="675" loading="lazy"><div><h3>딸기</h3><em>온실</em><p>아침에 따서 한 겹으로 담습니다.</p></div></li>
+  <li data-photo="9"><img src="menu-9.jpg" alt="" width="900" height="675" loading="lazy"><div><h3>고구마</h3><em>저장고</em><p>가을에 캐서 달게 묵혔습니다.</p></div></li>
+  <li data-photo="10"><img src="menu-10.jpg" alt="" width="900" height="675" loading="lazy"><div><h3>감자</h3><em>저장고</em><p>빛이 들지 않게 종이에 싸서 넣습니다.</p></div></li>
+</ul>
+<div class="buy"><div><h2>꾸러미</h2><ul id="packs">
+  <li><div><h3>한 식구 꾸러미</h3><p>채소 6가지, 모두 3kg쯤</p><b class="p">22,000원</b></div></li>
+  <li><div><h3>네 식구 꾸러미</h3><p>채소 9가지, 모두 6kg쯤</p><b class="p">35,000원</b></div></li>
+</ul></div><div><h2>곡식</h2><ul id="grains">
+  <li data-photo="11"><img src="menu-11.jpg" alt="" width="900" height="675" loading="lazy"><div><h3>햅쌀 10kg</h3><p>올가을에 거둔 벼를 주문이 들어오면 찧습니다.</p><b class="p">42,000원</b></div></li>
+  <li data-photo="12"><img src="menu-12.jpg" alt="" width="900" height="675" loading="lazy"><div><h3>통밀 2kg</h3><p>밥에 섞거나 삶아 먹는 통밀입니다. 방앗간에서 빻아도 됩니다.</p><b class="p">14,000원</b></div></li>
+</ul></div></div></div></section>
+
+<section class="day"><div class="w"><h2>보내는 날 아침</h2><ol>
+  <li><b>5시 30분</b><p>주문받은 만큼만 거둡니다. 잎채소부터 시작합니다.</p></li>
+  <li><b>9시</b><p>온실에서 딸기와 토마토를 땁니다. 무른 것은 뺍니다.</p></li>
+  <li><b>10시 30분</b><p>평상에서 상자에 담습니다. 흙은 털고 물로 씻지는 않습니다.</p></li>
+  <li><b>12시</b><p>택배 트럭이 떠납니다. 보통 다음 날 받으십니다.</p></li>
+</ol></div></section>
+
+<section class="know" id="know"><div class="w"><h2>주문하기 전에</h2><dl>
+  <div><dt>못 먹는 채소를 뺄 수 있나요?</dt><dd>네. 첫 화면에서 고르지 않으면 됩니다. 알레르기가 있으면 주문할 때 적어 주세요. 빈자리를 채울 때도 뺍니다.</dd></div>
+  <div><dt>받았는데 상한 것이 있어요</dt><dd>받은 다음 날까지 사진과 함께 알려 주세요. 다음 꾸러미에 더 넣거나 그만큼 돌려드립니다.</dd></div>
+  <div><dt>농약을 치나요?</dt><dd>벌레가 심할 때는 허용된 약을 정해진 만큼 치고, 정해진 날이 지난 뒤에 거둡니다. 친환경 인증을 받은 농장은 아닙니다. 무엇을 언제 쳤는지는 물어보시면 알려 드립니다.</dd></div>
+  <div><dt>받아서 어떻게 두나요?</dt><dd>잎채소는 젖은 종이에 싸서 냉장고에 세워 두세요. 고구마와 감자는 냉장고 말고 서늘하고 어두운 곳이 좋습니다.</dd></div>
+  <div><dt>제주나 섬에도 오나요?</dt><dd>고구마, 감자, 곡식만 보냅니다. 딸기와 잎채소는 가는 동안 물러서 보내지 않습니다. 택배비는 전화로 알려 드립니다.</dd></div>
+  <div><dt>가서 사도 되나요?</dt><dd>됩니다. 화요일과 금요일 오후 1시부터 5시까지 창고 문을 열어 둡니다. 오시기 전에 전화해 주세요.</dd></div>
+</dl></div></section>
+
+<!-- 표시: 아래는 모두 예시입니다. 실제로 파는 것에 맞게 고치세요. 쌀 표시 항목은 README.md 를 보세요. -->
+<section class="from"><div class="w two"><h2>원산지와 쌀 표시</h2><div><ul><li><b>채소 10가지</b>국내산 (예시군 들녘면)</li><li><b>통밀</b>국내산 (예시군 들녘면)</li></ul>
+<table><caption>햅쌀 10kg</caption><tbody><tr><th>품목</th><td>멥쌀</td><th>품종</th><td>삼광</td></tr><tr><th>생산연도</th><td>2026년</td><th>등급</th><td>상</td></tr><tr><th>원산지</th><td>국내산</td><th>무게</th><td>10kg</td></tr><tr><th>찧은 날</th><td colspan="3">보내기 하루 전에 찧고 봉투에 날짜를 적습니다</td></tr><tr><th>생산자</th><td colspan="3">들녘상회, 예시군 들녘면 이랑길 7, 000-000-0000</td></tr></tbody></table></div></div></section>
+
+<!-- 소식: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. details 한 덩어리가 글 하나입니다. -->
+<section class="news" id="news"><div class="w two"><h2>소식</h2><div>
+  <details><summary>12월 25일 꾸러미는 하루 먼저 보냅니다<span>12월 21일</span></summary><p>금요일이 성탄절이라 24일 목요일에 보냅니다. 주문은 22일 화요일 저녁 6시까지 받습니다.</p></details>
+  <details><summary>딸기를 따기 시작했습니다<span>12월 8일</span></summary><p>첫 번째 온실 딸기가 익었습니다. 이번 주 꾸러미부터 고르실 수 있습니다.</p></details>
+</div></div></section>
+
+<!-- 문의: 보내는 일은 contact.php 가 합니다. -->
+<section class="ask" id="ask"><div class="w">
+  <div><h2>주문하기</h2><p class="lead">받은 순서대로 전화드려 담을 것과 받는 주소, 입금할 곳을 확인합니다. 통화가 되어야 주문이 끝납니다. 여기서는 돈을 받지 않습니다.</p><p class="lead">전화로 하셔도 됩니다. 000-000-0000, 낮 1시부터 저녁 6시까지.</p></div>
+  <div>
+    <form id="form" method="post" action="contact.php">
+      <label class="wide">이름<input name="name" maxlength="40" autocomplete="name" required></label>
+      <label>전화번호<input type="tel" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" required></label>
+      <label>메일 주소 (메일로 답을 받을 때만)<input type="email" name="email" maxlength="100" autocomplete="email" inputmode="email"></label>
+      <label class="wide">무엇을 문의하세요?<select name="kind" id="kind"><option>꾸러미 주문</option><option>쌀, 통밀만 주문</option><option>받은 물건 문의</option><option>그 밖의 문의</option></select></label>
+      <label class="wide">내용<textarea name="message" maxlength="3000" placeholder="담을 것과 받는 주소를 적어 주세요" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="token">
+      <!-- 받는 항목, 이유, 보관 기간은 동의를 받을 때 꼭 알려야 하는 내용입니다. 기간은 실제에 맞게 고치세요. -->
+      <label class="agree wide"><input type="checkbox" name="agree" value="1" required><span>주문과 답변을 위해 이름, 전화번호, 메일 주소(적은 경우), 받는 주소와 문의 내용을 받고, 주문으로 이어지지 않으면 3개월 안에 지우는 데 동의합니다. 주문 기록은 법에서 정한 기간만 보관합니다.</span></label>
+      <p class="say bad wide" id="say" role="alert" hidden></p>
+      <button class="b wide" type="submit">주문 보내기</button>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3>문의가 접수됐습니다.<br>문의 번호는 <span id="number"></span>번입니다.</h3><p>적어주신 전화번호나 메일로 답을 드립니다. 답이 없으면 이 번호를 전화로 알려주세요.</p><button class="b" id="again" type="button">다른 문의 쓰기</button></div>
+  </div>
+</div></section>
+<!-- 실제로 팔 때는 사업자등록번호, 대표자 이름, 통신판매업 신고 번호(대상인 경우)를 여기 적으세요. -->
+<footer><div class="w">들녘상회. 홈페이지 예시를 위한 가상의 가게이고, 값과 원산지, 쌀 표시도 예시입니다.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
